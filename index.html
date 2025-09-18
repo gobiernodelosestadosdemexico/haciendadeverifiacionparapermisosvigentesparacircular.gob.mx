@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gobierno de México - Validación de Permisos Vehiculares</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .header {
+            width: 100%;
+            max-width: 900px;
+            background: linear-gradient(to right, #006847 0%, #006847 33%, #ce1126 33%, #ce1126 66%, #006847 66%, #006847 100%);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 10px 10px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .government-title {
+            font-size: 1rem;
+            font-weight: bold;
+            text-align: right;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.6);
+            z-index: 2;
+        }
+        
+        .shield-space {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            background-color: white;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 0 5px white, 0 0 0 7px #ce1126;
+            z-index: 1;
+        }
+        
+        .shield-space img {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+        }
+        
+        .container {
+            background-color: white;
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            padding: 40px;
+            text-align: center;
+            max-width: 900px;
+            width: 100%;
+            border: 2px solid #006847;
+            border-top: none;
+        }
+        
+        .logo-section {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        
+        .logo-placeholder {
+            width: 180px;
+            height: 180px;
+            background-color: #f5f5f5;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            border: 3px solid #006847;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+        
+        .logo-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .page-title {
+            font-size: 1.8rem;
+            color: #006847;
+            margin-bottom: 10px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #ce1126;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+        
+        .status-badge {
+            background: linear-gradient(to right, #006847, #00995c);
+            color: white;
+            font-weight: bold;
+            padding: 12px 25px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-bottom: 30px;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .message {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #006847;
+            margin-bottom: 40px;
+            line-height: 1.3;
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #ce1126;
+        }
+        
+        .vehicles {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .vehicle {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 10px;
+            width: 180px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            border: 1px solid #ddd;
+        }
+        
+        .vehicle:hover {
+            transform: translateY(-5px);
+        }
+        
+        .vehicle-icon {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            color: #006847;
+        }
+        
+        .vehicle-type {
+            font-size: 1.1rem;
+            color: #333;
+            font-weight: 500;
+        }
+        
+        .days-counter {
+            background: linear-gradient(to right, #f8f9fa, #e9ecef);
+            border-radius: 15px;
+            padding: 25px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #006847;
+            display: inline-block;
+            border: 2px solid #e0e0e0;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .institutions {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+        
+        .institution-badge {
+            background-color: #f0f0f0;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            color: #006847;
+            border: 1px solid #ddd;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .info-box {
+            background-color: #f9f9f9;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 30px;
+            text-align: left;
+            border-left: 5px solid #ce1126;
+        }
+        
+        .info-title {
+            font-weight: bold;
+            color: #006847;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .footer {
+            margin-top: 40px;
+            font-size: 0.9rem;
+            color: #555;
+            text-align: center;
+            border-top: 1px solid #e0e0e0;
+            padding-top: 20px;
+            width: 100%;
+        }
+        
+        .official-stamp {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        
+        .stamp {
+            border: 2px solid #ce1126;
+            border-radius: 5px;
+            padding: 10px 20px;
+            font-style: italic;
+            color: #ce1126;
+            display: inline-block;
+            font-weight: bold;
+        }
+        
+        .security-features {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .security-badge {
+            background-color: #006847;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-size: 0.85rem;
+        }
+        
+        @media (max-width: 768px) {
+            .message {
+                font-size: 1.5rem;
+            }
+            
+            .vehicle-icon {
+                font-size: 3rem;
+            }
+            
+            .days-counter {
+                font-size: 1.5rem;
+            }
+            
+            .container {
+                padding: 25px;
+            }
+            
+            .page-title {
+                font-size: 1.5rem;
+            }
+            
+            .government-title {
+                font-size: 0.8rem;
+            }
+            
+            .logo-placeholder {
+                width: 140px;
+                height: 140px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .message {
+                font-size: 1.2rem;
+            }
+            
+            .vehicle-icon {
+                font-size: 2.5rem;
+            }
+            
+            .days-counter {
+                font-size: 1.2rem;
+                padding: 15px;
+            }
+            
+            .vehicles {
+                gap: 20px;
+            }
+            
+            .vehicle {
+                width: 140px;
+                padding: 15px;
+            }
+            
+            .header {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+                padding: 15px 10px;
+            }
+            
+            .shield-space {
+                width: 50px;
+                height: 50px;
+                position: relative;
+                margin: 10px auto;
+                transform: none;
+                left: auto;
+                top: auto;
+            }
+            
+            .shield-space img {
+                width: 35px;
+                height: 35px;
+            }
+            
+            .logo-placeholder {
+                width: 120px;
+                height: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="government-title">ESTADOS UNIDOS MEXICANOS</div>
+        <div class="shield-space">
+            <img src="https://d1yjjnpx0p53s8.cloudfront.net/styles/logo-thumbnail/s3/092020/escudo_mexico.png?OlNmg.4SO6jVUGJMYAgrzOOHV8UKpBRg&itok=RIyxxOCM" alt="Escudo Nacional de México">
+        </div>
+        <div class="government-title">SECRETARÍA DE HACIENDA Y CRÉDITO PÚBLICO</div>
+    </div>
+    
+    <div class="container">
+        <div class="logo-section">
+            <div class="logo-placeholder">
+                <img src="https://www.seg.gob.mx/difusioneducativa/wp-content/uploads/sites/20/2020/09/escudo-nacional-oficial.png" alt="Escudo de México">
+            </div>
+        </div>
+        
+        <h1 class="page-title">Validación de Permisos para Circular</h1>
+        <p class="subtitle">Sistema de Verificación de Permisos Vehiculares Vigentes</p>
+        
+        <div class="status-badge">Permiso Activo</div>
+        
+        <div class="message">
+            SU PERMISO SE ENCUENTRA VIGENTE Y ES VÁLIDO POR 30 DÍAS
+        </div>
+        
+        <div class="vehicles">
+            <div class="vehicle">
+                <i class="vehicle-icon fas fa-car"></i>
+                <div class="vehicle-type">AUTOMÓVIL</div>
+            </div>
+            <div class="vehicle">
+                <i class="vehicle-icon fas fa-motorcycle"></i>
+                <div class="vehicle-type">MOTOCICLETA</div>
+            </div>
+        </div>
+        
+        <div class="institutions">
+            <div class="institution-badge">SECRETARÍA DE SEGURIDAD PÚBLICA</div>
+            <div class="institution-badge">DIRECCIÓN GENERAL DE TRANSPORTE</div>
+        </div>
+        
+        <div class="days-counter">
+            <i class="fas fa-calendar-alt"></i> 30 DÍAS RESTANTES DE VIGENCIA
+        </div>
+        
+        <div class="security-features">
+            <div class="security-badge"><i class="fas fa-shield-alt"></i> DOCUMENTO VERIFICADO</div>
+            <div class="security-badge"><i class="fas fa-qrcode"></i> CÓDigo SEGURO</div>
+            <div class="security-badge"><i class="fas fa-lock"></i> INFORMACIÓN PROTEGIDA</div>
+        </div>
+        
+        <div class="official-stamp">
+            <div class="stamp">VÁLIDO Y AUTORIZADO POR EL GOBIERNO DE MÉXICO</div>
+        </div>
+        
+        <div class="info-box">
+            <div class="info-title">Información importante:</div>
+            <p>Este permiso autoriza la circulación de los vehículos registrados en los horarios y zonas establecidas por la normativa vigente. Es responsabilidad del titular portar este documento durante la circulación. Para cualquier aclaración, contactar a la Secretaría de Hacienda y Crédito Público en coordinación con la Secretaría de Seguridad Pública y la Dirección General de Transporte.</p>
+        </div>
+        
+        <div class="footer">
+            © 2025 Gobierno de México. Todos los derechos reservados.<br>
+            Av. Presidente Juárez 117, Col. Centro, Alcaldía Cuauhtémoc, C.P. 06010, Ciudad de México.<br>
+            <i class="fas fa-phone"></i> Tel: (55) 1234-5678 | <i class="fas fa-envelope"></i> contacto@hacienda.gob.mx
+        </div>
+    </div>
+</body>
+</html>
